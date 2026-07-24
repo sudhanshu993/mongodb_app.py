@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7fb; margin: 0; padding: 40px; }
+        .container { max-width: 520px; margin: auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+        h1 { margin-top: 0; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+        button { margin-top: 16px; width: 100%; padding: 12px; background: #2563eb; border: none; color: white; border-radius: 8px; cursor: pointer; }
+        .flash { background: #e0f2fe; color: #0c4a6e; padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+        .status { font-size: 14px; color: #475569; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Register</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="status">MongoDB status: {{ mongo_status }}</div>
+
+        <form action="{{ url_for('register') }}" method="post">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" placeholder="Enter username" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="Enter email" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter password" required>
+
+            <label for="groq_api_key">Groq API Key</label>
+            <input id="groq_api_key" type="password" name="groq_api_key" placeholder="Enter your Groq API key" required>
+
+            <button type="submit">Register and Continue</button>
+        </form>
+
+        <hr style="margin: 24px 0;">
+
+        <h2>Login</h2>
+        <form action="{{ url_for('login') }}" method="post">
+            <label for="login_identifier">Username or Email</label>
+            <input id="login_identifier" type="text" name="login_identifier" placeholder="Enter username or email" required>
+
+            <label for="login_password">Password</label>
+            <input id="login_password" type="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

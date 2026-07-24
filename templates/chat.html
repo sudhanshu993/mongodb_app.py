@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ask Groq</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8fafc; margin: 0; padding: 40px; }
+        .container { max-width: 720px; margin: auto; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.09); }
+        h1 { margin-top: 0; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        textarea { width: 100%; min-height: 120px; padding: 10px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+        button { margin-top: 16px; padding: 12px 16px; background: #0f766e; border: none; color: white; cursor: pointer; border-radius: 8px; }
+        .flash { background: #ccfbf1; color: #115e59; padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+        .answer { background: #eff6ff; padding: 14px; border-radius: 10px; margin-top: 16px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ username }}</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="post">
+            <label for="question">Ask a question</label>
+            <textarea id="question" name="question" placeholder="Type your prompt here..." required></textarea>
+            <button type="submit">Ask Groq</button>
+        </form>
+
+        {% if answer %}
+            <div class="answer">{{ answer }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
